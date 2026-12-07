@@ -1,25 +1,13 @@
----
-# https://vitepress.dev/reference/default-theme-home-page
-layout: home
+# Orbit Front
 
-hero:
-  name: "Orbit Front"
-  text: "master project"
-  tagline: My great project tagline
-  actions:
-    - theme: brand
-      text: Markdown Examples
-      link: /markdown-examples
-    - theme: alt
-      text: API Examples
-      link: /api-examples
+Orbit est une petite plateforme de déploiement : à partir d'un dépôt Git contenant un `Dockerfile`, elle construit l'image, déploie l'application et renvoie son URL. Ce dépôt contient son interface web, en React et TypeScript.
 
-features:
-  - title: Feature A
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature B
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - title: Feature C
-    details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
----
+## État actuel
 
+L'écran d'accueil et le client API, avec son mode mock, existent. Le formulaire de création et la page de détail d'un projet ne sont pas encore développés.
+
+## Parcourir la documentation
+
+- [Démarrage](./getting-started.md) : installer et lancer le projet, variables d'environnement.
+- [Écran d'accueil](./features/home.md) : ce que voit l'utilisateur à l'ouverture.
+- [Client API](./features/api-client.md) : les appels vers l'API des projets.

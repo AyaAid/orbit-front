@@ -1,6 +1,7 @@
 import './App.css';
 
 
+/** Renders the Orbit home screen. */
 export default function App() {
   return (
     <main className="app">
