@@ -16,10 +16,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+/** Calls a project endpoint and sets a missing `error` field to null. */
+async function requestProject(path: string, init?: RequestInit): Promise<Project> {
+  const project = await request<Project>(path, init);
+  return { ...project, error: project.error ?? null };
+}
+
 export const httpApi: ProjectsApi = {
   /** Sends the project creation request to the API. */
   createProject: (input: CreateProjectRequest) =>
-    request<Project>('/projects', { method: 'POST', body: JSON.stringify(input) }),
+    requestProject('/projects', { method: 'POST', body: JSON.stringify(input) }),
   /** Fetches the current state of a project by its id. */
-  getProject: (id: string) => request<Project>(`/projects/${encodeURIComponent(id)}`),
+  getProject: (id: string) => requestProject(`/projects/${encodeURIComponent(id)}`),
 };

@@ -39,7 +39,7 @@ export const mockApi: ProjectsApi = {
   /** Registers a simulated project and returns it as queued. */
   createProject: async (request: CreateProjectRequest) => {
     const id = Math.random().toString(36).slice(2, 10);
-    const stored = { request, createdAt: Date.now() };
+    const stored = { request: { ...request }, createdAt: Date.now() };
     projects.set(id, stored);
     return toProject(id, stored);
   },
