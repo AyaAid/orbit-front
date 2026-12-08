@@ -87,12 +87,12 @@ Le backend n'applique pas encore tout le contrat : `POST /projects` attend la fi
 **Utilisée par** : `toApiError`, le mock ; réexportée par `src/api/client.ts`.
 **Appelle** : le constructeur d'`Error`.
 
-### `toApiError(status, body, fallbackMessage)`
+### `toApiError(status, body, statusText)`
 **Fichier** : `src/api/errors.ts`
 **Rôle** : transforme une réponse en échec en `ApiError`, à partir du champ `detail`.
-**Entrée** : le code HTTP, le corps brut de la réponse et un message de repli.
+**Entrée** : le code HTTP, le corps brut de la réponse et le texte du statut.
 **Sortie** : une `ApiError`, avec des messages par champ pour les 422 et 400.
-**Erreurs** : aucune levée ; un corps illisible donne le message de repli.
+**Erreurs** : aucune levée ; les entrées de `detail` mal formées sont ignorées. Sans `detail`, le message est le corps en texte brut, sinon (corps vide, HTML ou JSON) le texte du statut ou `HTTP <code>`.
 **Utilisée par** : `request`.
 **Appelle** : `readDetail`, `fieldErrorsFromList`, `fieldErrorsFromText`.
 
@@ -103,4 +103,5 @@ Le backend n'applique pas encore tout le contrat : `POST /projects` attend la fi
 - `currentStatus(stored)` (`mock.ts`) : calcule le statut atteint d'après le temps écoulé depuis la création.
 - `toProject(id, stored)` (`mock.ts`) : construit le `Project` renvoyé par le mock.
 - `rejectSimulatedInvalidRequest(request)` (`mock.ts`) : lève les erreurs 422 et 400 simulées.
-- `readDetail(body)`, `fieldErrorsFromList(details)`, `fieldErrorsFromText(message)` (`errors.ts`) : lisent `detail` et le rattachent aux champs.
+- `readDetail(body)`, `isValidationDetail(entry)`, `fieldErrorsFromList(details)`, `fieldErrorsFromText(message)` (`errors.ts`) : lisent `detail`, le vérifient et le rattachent aux champs.
+- `readText(body, fallbackMessage)`, `isJson(body)` (`errors.ts`) : message tiré d'un corps en texte brut.

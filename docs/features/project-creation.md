@@ -30,6 +30,8 @@ L'utilisateur saisit le nom du projet, l'URL de son dépôt Git et, s'il le souh
 
 Les messages des erreurs 400 et 422 sont ceux de l'API, affichés tels quels.
 
+Pendant l'envoi, les champs sont en lecture seule, pour qu'une erreur ne s'applique pas à une valeur modifiée entre-temps. Modifier un champ efface son erreur et celle affichée en haut du formulaire.
+
 Pour voir les erreurs 400 et 422 sans backend, utilise les [valeurs déclencheuses du mode mock](./api-client.md#mode-mock).
 
 La page `/projects/:id` n'affiche pour l'instant que l'identifiant du projet : son contenu fait partie de KAN-52.
@@ -119,7 +121,7 @@ La page `/projects/:id` n'affiche pour l'instant que l'identifiant du projet : s
 
 ## Internal helpers
 
-- `handleChange(key, field)` (`ProjectForm.tsx`) : enregistre la saisie et efface l'erreur du champ.
+- `handleChange(key, field)` (`ProjectForm.tsx`) : enregistre la saisie et efface l'erreur du champ et celle du formulaire.
 - `handleSubmit(event)` (`ProjectForm.tsx`) : envoie le formulaire sans recharger la page.
 - `toFormError(error)` (`useCreateProject.ts`) : message affiché en haut du formulaire.
 - `nameError(name)`, `repositoryUrlError(url)`, `portError(port)` (`validation.ts`) : message d'erreur d'un champ, ou rien.

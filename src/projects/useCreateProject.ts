@@ -48,8 +48,9 @@ export function useCreateProject() {
     }
   }
 
-  /** Removes the error of a field the user is correcting. */
+  /** Removes the form error and the error of the field the user is correcting. */
   function clearFieldError(field: ProjectField): void {
+    setFormError(null);
     setFieldErrors((errors) => ({ ...errors, [field]: undefined }));
   }
 

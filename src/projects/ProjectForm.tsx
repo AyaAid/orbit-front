@@ -44,6 +44,7 @@ export default function ProjectForm() {
         autoComplete="off"
         value={values.name}
         error={fieldErrors.name}
+        readOnly={isSubmitting}
         onChange={handleChange('name', 'name')}
       />
       <TextField
@@ -54,6 +55,7 @@ export default function ProjectForm() {
         placeholder="https://github.com/orbit-demo/boutique-api.git"
         value={values.repositoryUrl}
         error={fieldErrors.repository_url}
+        readOnly={isSubmitting}
         onChange={handleChange('repositoryUrl', 'repository_url')}
       />
       <TextField
@@ -63,6 +65,7 @@ export default function ProjectForm() {
         helper="Port écouté par le conteneur. 8000 par défaut."
         value={values.port}
         error={fieldErrors.port}
+        readOnly={isSubmitting}
         onChange={handleChange('port', 'port')}
       />
       <div className="callout">
