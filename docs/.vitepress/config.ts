@@ -18,7 +18,8 @@ export default defineConfig({
       {
         text: 'Fonctionnalités',
         items: [
-          { text: "Écran d'accueil", link: '/features/home' },
+          { text: 'Accueil et navigation', link: '/features/home' },
+          { text: 'Création de projet', link: '/features/project-creation' },
           { text: 'Client API', link: '/features/api-client' },
         ],
       },

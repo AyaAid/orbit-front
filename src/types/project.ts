@@ -20,3 +20,7 @@ export interface ProjectsApi {
   createProject: (request: CreateProjectRequest) => Promise<Project>;
   getProject: (id: string) => Promise<Project>;
 }
+
+export type ProjectField = keyof CreateProjectRequest;
+
+export type FieldErrors = Partial<Record<ProjectField, string>>;

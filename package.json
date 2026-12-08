@@ -32,7 +32,9 @@
     "vitepress": "^1.6.4"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7"
   }
 }

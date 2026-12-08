@@ -1,16 +1,21 @@
+import { Navigate, Route, Routes } from 'react-router';
+import TopBar from './components/TopBar';
+import HomePage from './pages/HomePage';
+import NewProjectPage from './pages/NewProjectPage';
+import ProjectPage from './pages/ProjectPage';
 import './App.css';
 
-/** Renders the Orbit home screen. */
+/** Renders the navigation bar and the page matching the URL. */
 export default function App() {
   return (
-    <main className="app">
-      <header>
-        <h1>Orbit</h1>
-        <p>Déploie ton projet en un clic.</p>
-      </header>
-      <section>
-        <p className="placeholder">Base prête. Prochaine étape : le formulaire de création.</p>
-      </section>
-    </main>
+    <>
+      <TopBar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/projects/new" element={<NewProjectPage />} />
+        <Route path="/projects/:id" element={<ProjectPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }
