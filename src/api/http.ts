@@ -1,5 +1,5 @@
 import type { CreateProjectRequest, Project, ProjectsApi } from '../types/project';
-import { ApiError } from './errors';
+import { toApiError } from './errors';
 
 const BASE = '/api';
 
@@ -11,7 +11,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   });
   if (!res.ok) {
     const text = await res.text().catch(() => '');
-    throw new ApiError(res.status, text || res.statusText);
+    throw toApiError(res.status, text, res.statusText);
   }
   return res.json() as Promise<T>;
 }

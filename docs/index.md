@@ -4,10 +4,11 @@ Orbit est une petite plateforme de déploiement : à partir d'un dépôt Git con
 
 ## État actuel
 
-L'écran d'accueil et le client API, avec son mode mock, existent. Le formulaire de création et la page de détail d'un projet ne sont pas encore développés.
+La navigation, le formulaire de création et le client API, avec son mode mock, existent. La liste des projets et la page de détail d'un projet ne sont pas encore développées.
 
 ## Parcourir la documentation
 
 - [Démarrage](./getting-started.md) : installer et lancer le projet, variables d'environnement.
-- [Écran d'accueil](./features/home.md) : ce que voit l'utilisateur à l'ouverture.
+- [Accueil et navigation](./features/home.md) : les pages et la barre de navigation.
+- [Création de projet](./features/project-creation.md) : le formulaire, sa validation et ses erreurs.
 - [Client API](./features/api-client.md) : les appels vers l'API des projets.

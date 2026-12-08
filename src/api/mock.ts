@@ -35,9 +35,22 @@ function toProject(id: string, stored: StoredProject): Project {
   };
 }
 
+/** Throws the 422 or 400 error that a trigger value asks the mock to simulate. */
+function rejectSimulatedInvalidRequest({ name, repository_url }: CreateProjectRequest): void {
+  if (name.includes('invalid')) {
+    const message = 'Nom refusé par l’API.';
+    throw new ApiError(422, message, { name: message });
+  }
+  if (repository_url.includes('unsupported')) {
+    const message = 'Dépôt non supporté par l’API.';
+    throw new ApiError(400, message, { repository_url: message });
+  }
+}
+
 export const mockApi: ProjectsApi = {
   /** Registers a simulated project and returns it as queued. */
   createProject: async (request: CreateProjectRequest) => {
+    rejectSimulatedInvalidRequest(request);
     const id = Math.random().toString(36).slice(2, 10);
     const stored = { request, createdAt: Date.now() };
     projects.set(id, stored);

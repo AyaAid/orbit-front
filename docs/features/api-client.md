@@ -2,7 +2,7 @@
 
 ## Vue d'ensemble
 
-Le client API permet de créer un projet à partir d'un dépôt Git et de consulter son état. Aucun écran ne l'utilise encore.
+Le client API permet de créer un projet à partir d'un dépôt Git et de consulter son état. Le [formulaire de création](./project-creation.md) l'utilise.
 
 **Fichiers** : `src/api/client.ts`, `src/api/http.ts`, `src/api/mock.ts`, `src/api/errors.ts`, `src/types/project.ts`, `src/vite-env.d.ts`, `vite.config.ts`
 
@@ -20,6 +20,7 @@ Les types sont définis dans `src/types/project.ts` et suivent le contrat `docs/
 | `Project` | projet renvoyé par l'API |
 | `CreateProjectRequest` | données envoyées à la création, `port` étant facultatif |
 | `ProjectsApi` | les deux fonctions communes aux appels réels et au mock |
+| `FieldErrors` | un message par champ de `CreateProjectRequest` (`ProjectField`) |
 
 ## Mode mock
 
@@ -30,6 +31,8 @@ Activé par `VITE_USE_MOCK=true`. Le statut avance d'une étape toutes les 3 sec
 | Cas normal | `QUEUED` → `BUILDING` → `DEPLOYING` → `STARTING` → `READY` |
 | Nom contenant `fail` | `QUEUED` → `BUILDING` → `FAILED`, avec l'erreur `Docker build failed` |
 | Identifiant inconnu | `ApiError` 404 |
+| Nom contenant `invalid` à la création | `ApiError` 422 sur le nom |
+| URL contenant `unsupported` à la création | `ApiError` 400 sur l'URL |
 
 `image` est renseignée à partir de `DEPLOYING`, et `url` seulement à `READY`. Les projets sont gardés en mémoire : ils disparaissent au rechargement de la page.
 
@@ -45,7 +48,7 @@ Le backend n'applique pas encore tout le contrat : `POST /projects` attend la fi
 **Entrée** : `request`, de type `CreateProjectRequest`.
 **Sortie** : une promesse de `Project`.
 **Erreurs** : `ApiError` si la réponse HTTP n'est pas un succès (par exemple 400, 422, 500 ou 502) ; `TypeError` si le réseau échoue ; `SyntaxError` si une réponse réussie n'est pas du JSON.
-**Utilisée par** : `api` quand `VITE_USE_MOCK` n'est pas `true` ; aucun composant pour l'instant.
+**Utilisée par** : `useCreateProject`, via `api` quand `VITE_USE_MOCK` n'est pas `true`.
 **Appelle** : `request`, `POST /projects`.
 
 ### `httpApi.getProject(id)`
@@ -62,9 +65,9 @@ Le backend n'applique pas encore tout le contrat : `POST /projects` attend la fi
 **Rôle** : simule la création d’un projet, pour développer sans backend.
 **Entrée** : `request`, de type `CreateProjectRequest`.
 **Sortie** : une promesse de `Project` au statut `QUEUED`.
-**Erreurs** : aucune ; les données ne sont pas validées.
-**Utilisée par** : `api` quand `VITE_USE_MOCK` vaut `true` ; aucun composant pour l'instant.
-**Appelle** : `toProject`, mémoire du navigateur.
+**Erreurs** : `ApiError` 422 ou 400 pour les valeurs déclencheuses ; aucune autre validation.
+**Utilisée par** : `useCreateProject`, via `api` quand `VITE_USE_MOCK` vaut `true`.
+**Appelle** : `rejectSimulatedInvalidRequest`, `toProject`, mémoire du navigateur.
 
 ### `mockApi.getProject(id)`
 **Fichier** : `src/api/mock.ts`
@@ -75,17 +78,28 @@ Le backend n'applique pas encore tout le contrat : `POST /projects` attend la fi
 **Utilisée par** : `api` quand `VITE_USE_MOCK` vaut `true` ; aucun composant pour l'instant.
 **Appelle** : `toProject`, mémoire du navigateur.
 
-### `new ApiError(status, message)`
+### `new ApiError(status, message, fieldErrors)`
 **Fichier** : `src/api/errors.ts`
-**Rôle** : représente une réponse en échec de l’API, en conservant son code HTTP.
-**Entrée** : `status` (`number`) et `message` (`string`).
+**Rôle** : représente une réponse en échec de l'API.
+**Entrée** : `status` (`number`), `message` (`string`) et `fieldErrors` (`FieldErrors`, vide par défaut).
 **Sortie** : une instance d'`Error` nommée `ApiError`.
 **Erreurs** : aucune.
-**Utilisée par** : `request`, `mockApi.getProject` ; réexportée par `src/api/client.ts`.
+**Utilisée par** : `toApiError`, le mock ; réexportée par `src/api/client.ts`.
 **Appelle** : le constructeur d'`Error`.
+
+### `toApiError(status, body, fallbackMessage)`
+**Fichier** : `src/api/errors.ts`
+**Rôle** : transforme une réponse en échec en `ApiError`, à partir du champ `detail`.
+**Entrée** : le code HTTP, le corps brut de la réponse et un message de repli.
+**Sortie** : une `ApiError`, avec des messages par champ pour les 422 et 400.
+**Erreurs** : aucune levée ; un corps illisible donne le message de repli.
+**Utilisée par** : `request`.
+**Appelle** : `readDetail`, `fieldErrorsFromList`, `fieldErrorsFromText`.
 
 ## Internal helpers
 
-- `request(path, init)` (`http.ts`) : appelle `/api` suivi de `path` en JSON et lève une `ApiError`, avec le corps brut de la réponse ou à défaut le texte du statut, si la réponse n'est pas un succès.
+- `request(path, init)` (`http.ts`) : appelle `/api` suivi de `path` en JSON et lève l'`ApiError` construite par `toApiError` si la réponse n'est pas un succès.
 - `currentStatus(stored)` (`mock.ts`) : calcule le statut atteint d'après le temps écoulé depuis la création.
 - `toProject(id, stored)` (`mock.ts`) : construit le `Project` renvoyé par le mock.
+- `rejectSimulatedInvalidRequest(request)` (`mock.ts`) : lève les erreurs 422 et 400 simulées.
+- `readDetail(body)`, `fieldErrorsFromList(details)`, `fieldErrorsFromText(message)` (`errors.ts`) : lisent `detail` et le rattachent aux champs.
