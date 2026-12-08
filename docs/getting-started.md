@@ -2,7 +2,7 @@
 
 ## Prérequis
 
-- Node.js 20.19 ou plus récent
+- Node.js 20.19 ou une version 20.x plus récente, ou Node.js 22.12 et plus (les versions 21.x et 22.0 à 22.11 ne conviennent pas)
 - npm
 - Le backend Orbit, pour que les appels à l'API aboutissent (inutile en mode mock)
 

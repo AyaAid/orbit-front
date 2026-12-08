@@ -52,7 +52,7 @@ export const mockApi: ProjectsApi = {
   createProject: async (request: CreateProjectRequest) => {
     rejectSimulatedInvalidRequest(request);
     const id = Math.random().toString(36).slice(2, 10);
-    const stored = { request, createdAt: Date.now() };
+    const stored = { request: { ...request }, createdAt: Date.now() };
     projects.set(id, stored);
     return toProject(id, stored);
   },

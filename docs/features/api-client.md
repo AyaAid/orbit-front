@@ -49,7 +49,7 @@ Le backend n'applique pas encore tout le contrat : `POST /projects` attend la fi
 **Sortie** : une promesse de `Project`.
 **Erreurs** : `ApiError` si la réponse HTTP n'est pas un succès (par exemple 400, 422, 500 ou 502) ; `TypeError` si le réseau échoue ; `SyntaxError` si une réponse réussie n'est pas du JSON.
 **Utilisée par** : `useCreateProject`, via `api` quand `VITE_USE_MOCK` n'est pas `true`.
-**Appelle** : `request`, `POST /projects`.
+**Appelle** : `requestProject`, `POST /projects`.
 
 ### `httpApi.getProject(id)`
 **Fichier** : `src/api/http.ts`
@@ -58,7 +58,7 @@ Le backend n'applique pas encore tout le contrat : `POST /projects` attend la fi
 **Sortie** : une promesse de `Project`.
 **Erreurs** : `ApiError` si la réponse HTTP n'est pas un succès (404 si le projet n'existe pas, 500) ; `TypeError` si le réseau échoue ; `SyntaxError` si une réponse réussie n'est pas du JSON.
 **Utilisée par** : `api` quand `VITE_USE_MOCK` n'est pas `true` ; aucun composant pour l'instant.
-**Appelle** : `request`, `GET /projects/{id}`.
+**Appelle** : `requestProject`, `GET /projects/{id}`.
 
 ### `mockApi.createProject(request)`
 **Fichier** : `src/api/mock.ts`
@@ -98,6 +98,7 @@ Le backend n'applique pas encore tout le contrat : `POST /projects` attend la fi
 
 ## Internal helpers
 
+- `requestProject(path, init)` (`http.ts`) : appelle `request` et met `error` à `null` quand le backend ne l'envoie pas.
 - `request(path, init)` (`http.ts`) : appelle `/api` suivi de `path` en JSON et lève l'`ApiError` construite par `toApiError` si la réponse n'est pas un succès.
 - `currentStatus(stored)` (`mock.ts`) : calcule le statut atteint d'après le temps écoulé depuis la création.
 - `toProject(id, stored)` (`mock.ts`) : construit le `Project` renvoyé par le mock.
